@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Result - SentriGuard AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Analysis Result</h1>
+
+    <div id="result"></div>
+    <div id="confidence"></div>
+
+    <button onclick="goBack()">Check Another</button>
+</div>
+
+<script>
+    const data = JSON.parse(localStorage.getItem("prediction"));
+
+    const resultDiv = document.getElementById("result");
+    const confidenceDiv = document.getElementById("confidence");
+
+    if (data.prediction === "Fraud") {
+        resultDiv.innerHTML = "<span class='fraud'>⚠ Fraud Detected</span>";
+    } else {
+        resultDiv.innerHTML = "<span class='genuine'>✔ Genuine Offer</span>";
+    }
+
+    confidenceDiv.innerHTML = "Confidence: " + data.confidence + "%";
+
+    function goBack() {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
